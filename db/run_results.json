@@ -2,9 +2,9 @@
   "metadata": {
     "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v6.json",
     "dbt_version": "1.12.4",
-    "generated_at": "2026-12-28T06:02:43.552350Z",
-    "invocation_id": "8a1e03a3-4e70-48b7-b24c-cba8451522e4",
-    "invocation_started_at": "2026-12-28T06:02:20.270844Z",
+    "generated_at": "2026-12-28T18:02:47.990058Z",
+    "invocation_id": "7227e75c-003c-4d3c-a20f-a1404f91f5ef",
+    "invocation_started_at": "2026-12-28T18:02:26.206059Z",
     "env": {}
   },
   "results": [
@@ -13,26 +13,26 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:32.023845Z",
-          "completed_at": "2026-12-28T06:02:32.050844Z"
+          "started_at": "2026-12-28T18:02:37.363058Z",
+          "completed_at": "2026-12-28T18:02:37.388059Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:32.093342Z",
-          "completed_at": "2026-12-28T06:02:32.292347Z"
+          "started_at": "2026-12-28T18:02:37.390060Z",
+          "completed_at": "2026-12-28T18:02:37.598060Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.29450225830078125,
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.24700331687927246,
       "adapter_response": {
         "_message": "OK"
       },
       "message": "OK",
       "failures": null,
-      "unique_id": "model.opcrime.stg_geocode_cache",
+      "unique_id": "model.opcrime.stg_crime_details",
       "compiled": true,
-      "compiled_code": "-- json_each unpivots the single wide object; read_json_auto would infer 7350 columns\nwith raw as (\n\n    select content::JSON as payload\n    from read_text('../cache/location_cache.json')\n\n)\n\nselect\n    entry.key                              as location_key,\n    try_cast(entry.value ->> 0 as double)  as lat,\n    try_cast(entry.value ->> 1 as double)  as long,\n    (entry.value ->> 0) is null            as known_unresolvable\n\nfrom raw, json_each(raw.payload) as entry",
-      "relation_name": "\"opcrime_dbt\".\"main\".\"stg_geocode_cache\"",
+      "compiled_code": "select\n    record_id,\n    time,\n    victim,\n    narrative,\n    date_raw,\n    source_page,\n    notes\n\nfrom read_parquet('../db/crime_details.parquet')",
+      "relation_name": "\"opcrime_dbt\".\"main\".\"stg_crime_details\"",
       "batch_results": null,
       "overload_results": null
     },
@@ -41,17 +41,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:32.016847Z",
-          "completed_at": "2026-12-28T06:02:32.032343Z"
+          "started_at": "2026-12-28T18:02:37.372560Z",
+          "completed_at": "2026-12-28T18:02:37.388559Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:32.086843Z",
-          "completed_at": "2026-12-28T06:02:32.299843Z"
+          "started_at": "2026-12-28T18:02:37.437559Z",
+          "completed_at": "2026-12-28T18:02:37.604064Z"
         }
       ],
       "thread_id": "Thread-2 (worker)",
-      "execution_time": 0.3054971694946289,
+      "execution_time": 0.25550293922424316,
       "adapter_response": {
         "_message": "OK"
       },
@@ -69,17 +69,45 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:32.027343Z",
-          "completed_at": "2026-12-28T06:02:32.092343Z"
+          "started_at": "2026-12-28T18:02:37.376059Z",
+          "completed_at": "2026-12-28T18:02:37.389558Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:32.100344Z",
-          "completed_at": "2026-12-28T06:02:32.302847Z"
+          "started_at": "2026-12-28T18:02:37.443058Z",
+          "completed_at": "2026-12-28T18:02:37.606561Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.25550007820129395,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.opcrime.stg_geocode_cache",
+      "compiled": true,
+      "compiled_code": "-- json_each unpivots the single wide object; read_json_auto would infer 7350 columns\nwith raw as (\n\n    select content::JSON as payload\n    from read_text('../cache/location_cache.json')\n\n)\n\nselect\n    entry.key                              as location_key,\n    try_cast(entry.value ->> 0 as double)  as lat,\n    try_cast(entry.value ->> 1 as double)  as long,\n    (entry.value ->> 0) is null            as known_unresolvable\n\nfrom raw, json_each(raw.payload) as entry",
+      "relation_name": "\"opcrime_dbt\".\"main\".\"stg_geocode_cache\"",
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:37.383565Z",
+          "completed_at": "2026-12-28T18:02:37.405559Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:37.448059Z",
+          "completed_at": "2026-12-28T18:02:37.609060Z"
         }
       ],
       "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.30749988555908203,
+      "execution_time": 0.2564973831176758,
       "adapter_response": {
         "_message": "OK"
       },
@@ -93,217 +121,21 @@
       "overload_results": null
     },
     {
-      "status": "success",
+      "status": "pass",
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:32.006343Z",
-          "completed_at": "2026-12-28T06:02:32.031345Z"
+          "started_at": "2026-12-28T18:02:37.636561Z",
+          "completed_at": "2026-12-28T18:02:37.690561Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:32.033344Z",
-          "completed_at": "2026-12-28T06:02:32.307341Z"
+          "started_at": "2026-12-28T18:02:37.694061Z",
+          "completed_at": "2026-12-28T18:02:37.762557Z"
         }
       ],
       "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.31349802017211914,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": "OK",
-      "failures": null,
-      "unique_id": "model.opcrime.stg_crime_details",
-      "compiled": true,
-      "compiled_code": "select\n    record_id,\n    time,\n    victim,\n    narrative,\n    date_raw,\n    source_page,\n    notes\n\nfrom read_parquet('../db/crime_details.parquet')",
-      "relation_name": "\"opcrime_dbt\".\"main\".\"stg_crime_details\"",
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:32.381848Z",
-          "completed_at": "2026-12-28T06:02:32.405343Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:32.441843Z",
-          "completed_at": "2026-12-28T06:02:32.493343Z"
-        }
-      ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.16550278663635254,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.not_null_stg_crimes_record_id.51e037eb79",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\n\n\nselect record_id\nfrom \"opcrime_dbt\".\"main\".\"stg_crimes\"\nwhere record_id is null\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:32.393844Z",
-          "completed_at": "2026-12-28T06:02:32.437344Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:32.446846Z",
-          "completed_at": "2026-12-28T06:02:32.499343Z"
-        }
-      ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.17150187492370605,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.unique_stg_crimes_record_id.f888974518",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\nselect\n    record_id as unique_field,\n    count(*) as n_records\n\nfrom \"opcrime_dbt\".\"main\".\"stg_crimes\"\nwhere record_id is not null\ngroup by record_id\nhaving count(*) > 1\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:32.339340Z",
-          "completed_at": "2026-12-28T06:02:32.403847Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:32.438344Z",
-          "completed_at": "2026-12-28T06:02:32.512845Z"
-        }
-      ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.19099760055541992,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.not_null_stg_geocode_cache_location_key.491454ab94",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\n\n\nselect location_key\nfrom \"opcrime_dbt\".\"main\".\"stg_geocode_cache\"\nwhere location_key is null\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:32.526849Z",
-          "completed_at": "2026-12-28T06:02:32.555842Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:32.575844Z",
-          "completed_at": "2026-12-28T06:02:32.647843Z"
-        }
-      ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.1300041675567627,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.not_null_stg_policing_zones_zone_id.b5e906a3c4",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\n\n\nselect zone_id\nfrom \"opcrime_dbt\".\"main\".\"stg_policing_zones\"\nwhere zone_id is null\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:32.558343Z",
-          "completed_at": "2026-12-28T06:02:32.593344Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:32.599844Z",
-          "completed_at": "2026-12-28T06:02:32.657846Z"
-        }
-      ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.1184992790222168,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.not_null_stg_policing_zones_zone_name.91a756e3ea",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\n\n\nselect zone_name\nfrom \"opcrime_dbt\".\"main\".\"stg_policing_zones\"\nwhere zone_name is null\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:32.582342Z",
-          "completed_at": "2026-12-28T06:02:32.612345Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:32.615345Z",
-          "completed_at": "2026-12-28T06:02:32.668345Z"
-        }
-      ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.12099289894104004,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.unique_stg_policing_zones_zone_id.6b6aff4afd",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\nselect\n    zone_id as unique_field,\n    count(*) as n_records\n\nfrom \"opcrime_dbt\".\"main\".\"stg_policing_zones\"\nwhere zone_id is not null\ngroup by zone_id\nhaving count(*) > 1\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:32.678845Z",
-          "completed_at": "2026-12-28T06:02:32.703845Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:32.716345Z",
-          "completed_at": "2026-12-28T06:02:32.867344Z"
-        }
-      ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.2109990119934082,
+      "execution_time": 0.14149689674377441,
       "adapter_response": {
         "_message": "OK"
       },
@@ -321,17 +153,73 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:32.706342Z",
-          "completed_at": "2026-12-28T06:02:32.723845Z"
+          "started_at": "2026-12-28T18:02:37.672058Z",
+          "completed_at": "2026-12-28T18:02:37.693059Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:32.727348Z",
-          "completed_at": "2026-12-28T06:02:32.886346Z"
+          "started_at": "2026-12-28T18:02:37.726059Z",
+          "completed_at": "2026-12-28T18:02:37.769057Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.1914994716644287,
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.14950037002563477,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.not_null_stg_crimes_record_id.51e037eb79",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect record_id\nfrom \"opcrime_dbt\".\"main\".\"stg_crimes\"\nwhere record_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:37.682056Z",
+          "completed_at": "2026-12-28T18:02:37.724559Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:37.729557Z",
+          "completed_at": "2026-12-28T18:02:37.777058Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.15399670600891113,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.unique_stg_crimes_record_id.f888974518",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    record_id as unique_field,\n    count(*) as n_records\n\nfrom \"opcrime_dbt\".\"main\".\"stg_crimes\"\nwhere record_id is not null\ngroup by record_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:37.659057Z",
+          "completed_at": "2026-12-28T18:02:37.692059Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:37.722059Z",
+          "completed_at": "2026-12-28T18:02:37.779560Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.1574995517730713,
       "adapter_response": {
         "_message": "OK"
       },
@@ -345,21 +233,133 @@
       "overload_results": null
     },
     {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:37.799057Z",
+          "completed_at": "2026-12-28T18:02:37.815058Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:37.830059Z",
+          "completed_at": "2026-12-28T18:02:37.902557Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.11600136756896973,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.not_null_stg_geocode_cache_location_key.491454ab94",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect location_key\nfrom \"opcrime_dbt\".\"main\".\"stg_geocode_cache\"\nwhere location_key is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:37.833056Z",
+          "completed_at": "2026-12-28T18:02:37.857560Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:37.864059Z",
+          "completed_at": "2026-12-28T18:02:37.910059Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.10699820518493652,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.not_null_stg_policing_zones_zone_id.b5e906a3c4",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect zone_id\nfrom \"opcrime_dbt\".\"main\".\"stg_policing_zones\"\nwhere zone_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:37.845557Z",
+          "completed_at": "2026-12-28T18:02:37.863058Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:37.868058Z",
+          "completed_at": "2026-12-28T18:02:37.915056Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.10849952697753906,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.not_null_stg_policing_zones_zone_name.91a756e3ea",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect zone_name\nfrom \"opcrime_dbt\".\"main\".\"stg_policing_zones\"\nwhere zone_name is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:37.928059Z",
+          "completed_at": "2026-12-28T18:02:37.947558Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:37.950558Z",
+          "completed_at": "2026-12-28T18:02:38.115060Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.1985034942626953,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.unique_stg_policing_zones_zone_id.6b6aff4afd",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    zone_id as unique_field,\n    count(*) as n_records\n\nfrom \"opcrime_dbt\".\"main\".\"stg_policing_zones\"\nwhere zone_id is not null\ngroup by zone_id\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
       "status": "success",
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:32.898844Z",
-          "completed_at": "2026-12-28T06:02:32.908345Z"
+          "started_at": "2026-12-28T18:02:37.959560Z",
+          "completed_at": "2026-12-28T18:02:37.969062Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:32.913411Z",
-          "completed_at": "2026-12-28T06:02:33.144845Z"
+          "started_at": "2026-12-28T18:02:38.055060Z",
+          "completed_at": "2026-12-28T18:02:38.313556Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.2524986267089844,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.3699979782104492,
       "adapter_response": {
         "_message": "OK"
       },
@@ -377,17 +377,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:32.909343Z",
-          "completed_at": "2026-12-28T06:02:32.923345Z"
+          "started_at": "2026-12-28T18:02:38.127558Z",
+          "completed_at": "2026-12-28T18:02:38.132558Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:32.924845Z",
-          "completed_at": "2026-12-28T06:02:33.149347Z"
+          "started_at": "2026-12-28T18:02:38.133557Z",
+          "completed_at": "2026-12-28T18:02:38.424558Z"
         }
       ],
       "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.2479991912841797,
+      "execution_time": 0.3039991855621338,
       "adapter_response": {
         "_message": "OK"
       },
@@ -405,17 +405,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:33.167842Z",
-          "completed_at": "2026-12-28T06:02:33.177844Z"
+          "started_at": "2026-12-28T18:02:38.367558Z",
+          "completed_at": "2026-12-28T18:02:38.387560Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:33.178847Z",
-          "completed_at": "2026-12-28T06:02:33.293341Z"
+          "started_at": "2026-12-28T18:02:38.389059Z",
+          "completed_at": "2026-12-28T18:02:38.510059Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.13200163841247559,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.17199969291687012,
       "adapter_response": {
         "_message": "OK"
       },
@@ -433,17 +433,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:33.172844Z",
-          "completed_at": "2026-12-28T06:02:33.186347Z"
+          "started_at": "2026-12-28T18:02:38.532058Z",
+          "completed_at": "2026-12-28T18:02:38.548059Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:33.188343Z",
-          "completed_at": "2026-12-28T06:02:33.298843Z"
+          "started_at": "2026-12-28T18:02:38.551558Z",
+          "completed_at": "2026-12-28T18:02:38.690058Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.1385054588317871,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.17150068283081055,
       "adapter_response": {
         "_message": "OK"
       },
@@ -457,49 +457,21 @@
       "overload_results": null
     },
     {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:33.329344Z",
-          "completed_at": "2026-12-28T06:02:33.357842Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:33.359344Z",
-          "completed_at": "2026-12-28T06:02:33.389844Z"
-        }
-      ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.08000421524047852,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.not_null_dim_date_date_day.e3f312efb2",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\n\n\nselect date_day\nfrom \"opcrime_dbt\".\"main\".\"dim_date\"\nwhere date_day is null\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
       "status": "success",
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:32.732844Z",
-          "completed_at": "2026-12-28T06:02:32.740345Z"
+          "started_at": "2026-12-28T18:02:37.954564Z",
+          "completed_at": "2026-12-28T18:02:37.968058Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:32.743344Z",
-          "completed_at": "2026-12-28T06:02:33.414344Z"
+          "started_at": "2026-12-28T18:02:37.970064Z",
+          "completed_at": "2026-12-28T18:02:38.704558Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.6985001564025879,
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.7610015869140625,
       "adapter_response": {
         "_message": "OK"
       },
@@ -513,105 +485,21 @@
       "overload_results": null
     },
     {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:33.423349Z",
-          "completed_at": "2026-12-28T06:02:33.446842Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:33.450343Z",
-          "completed_at": "2026-12-28T06:02:33.505843Z"
-        }
-      ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.0930027961730957,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.unique_dim_date_date_day.d56fd19199",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\nselect\n    date_day as unique_field,\n    count(*) as n_records\n\nfrom \"opcrime_dbt\".\"main\".\"dim_date\"\nwhere date_day is not null\ngroup by date_day\nhaving count(*) > 1\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:33.459847Z",
-          "completed_at": "2026-12-28T06:02:33.482847Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:33.486344Z",
-          "completed_at": "2026-12-28T06:02:33.518842Z"
-        }
-      ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.07050180435180664,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.not_null_dim_offense_offense_text.c23a395de2",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\n\n\nselect offense_text\nfrom \"opcrime_dbt\".\"main\".\"dim_offense\"\nwhere offense_text is null\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:33.525843Z",
-          "completed_at": "2026-12-28T06:02:33.545844Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:33.548844Z",
-          "completed_at": "2026-12-28T06:02:33.661842Z"
-        }
-      ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.14850163459777832,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.unique_dim_offense_offense_text.ef88688bb9",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\nselect\n    offense_text as unique_field,\n    count(*) as n_records\n\nfrom \"opcrime_dbt\".\"main\".\"dim_offense\"\nwhere offense_text is not null\ngroup by offense_text\nhaving count(*) > 1\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
       "status": "success",
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:33.323841Z",
-          "completed_at": "2026-12-28T06:02:33.346845Z"
+          "started_at": "2026-12-28T18:02:38.449559Z",
+          "completed_at": "2026-12-28T18:02:38.461561Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:33.348345Z",
-          "completed_at": "2026-12-28T06:02:33.753844Z"
+          "started_at": "2026-12-28T18:02:38.463061Z",
+          "completed_at": "2026-12-28T18:02:38.714559Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.4364960193634033,
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.28099918365478516,
       "adapter_response": {
         "_message": "OK"
       },
@@ -629,17 +517,129 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:33.677845Z",
-          "completed_at": "2026-12-28T06:02:33.700343Z"
+          "started_at": "2026-12-28T18:02:38.716558Z",
+          "completed_at": "2026-12-28T18:02:38.733059Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:33.702842Z",
-          "completed_at": "2026-12-28T06:02:33.761848Z"
+          "started_at": "2026-12-28T18:02:38.736057Z",
+          "completed_at": "2026-12-28T18:02:38.789557Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.08449912071228027,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.not_null_dim_date_date_day.e3f312efb2",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect date_day\nfrom \"opcrime_dbt\".\"main\".\"dim_date\"\nwhere date_day is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:38.740060Z",
+          "completed_at": "2026-12-28T18:02:38.754557Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:38.757558Z",
+          "completed_at": "2026-12-28T18:02:38.800061Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.07300090789794922,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.unique_dim_date_date_day.d56fd19199",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    date_day as unique_field,\n    count(*) as n_records\n\nfrom \"opcrime_dbt\".\"main\".\"dim_date\"\nwhere date_day is not null\ngroup by date_day\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:38.761065Z",
+          "completed_at": "2026-12-28T18:02:38.775561Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:38.778060Z",
+          "completed_at": "2026-12-28T18:02:38.810064Z"
         }
       ],
       "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.12499761581420898,
+      "execution_time": 0.07300376892089844,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.not_null_dim_offense_offense_text.c23a395de2",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect offense_text\nfrom \"opcrime_dbt\".\"main\".\"dim_offense\"\nwhere offense_text is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:38.813061Z",
+          "completed_at": "2026-12-28T18:02:38.828561Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:38.832561Z",
+          "completed_at": "2026-12-28T18:02:38.930559Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.1289958953857422,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.unique_dim_offense_offense_text.ef88688bb9",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nselect\n    offense_text as unique_field,\n    count(*) as n_records\n\nfrom \"opcrime_dbt\".\"main\".\"dim_offense\"\nwhere offense_text is not null\ngroup by offense_text\nhaving count(*) > 1\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:38.889058Z",
+          "completed_at": "2026-12-28T18:02:38.911558Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:38.914556Z",
+          "completed_at": "2026-12-28T18:02:38.960062Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.08400511741638184,
       "adapter_response": {
         "_message": "OK"
       },
@@ -657,17 +657,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:33.560343Z",
-          "completed_at": "2026-12-28T06:02:33.624845Z"
+          "started_at": "2026-12-28T18:02:38.838057Z",
+          "completed_at": "2026-12-28T18:02:38.905558Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:33.628844Z",
-          "completed_at": "2026-12-28T06:02:33.809347Z"
+          "started_at": "2026-12-28T18:02:38.907561Z",
+          "completed_at": "2026-12-28T18:02:39.041558Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.2694976329803467,
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.22449302673339844,
       "adapter_response": {
         "_message": "OK"
       },
@@ -685,17 +685,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:33.771347Z",
-          "completed_at": "2026-12-28T06:02:33.801843Z"
+          "started_at": "2026-12-28T18:02:38.944061Z",
+          "completed_at": "2026-12-28T18:02:38.961559Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:33.811347Z",
-          "completed_at": "2026-12-28T06:02:33.907343Z"
+          "started_at": "2026-12-28T18:02:38.964557Z",
+          "completed_at": "2026-12-28T18:02:39.047059Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.14599871635437012,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.11399626731872559,
       "adapter_response": {
         "_message": "OK"
       },
@@ -713,17 +713,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:33.832847Z",
-          "completed_at": "2026-12-28T06:02:33.858348Z"
+          "started_at": "2026-12-28T18:02:38.983059Z",
+          "completed_at": "2026-12-28T18:02:39.007558Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:33.863844Z",
-          "completed_at": "2026-12-28T06:02:33.944344Z"
+          "started_at": "2026-12-28T18:02:39.010058Z",
+          "completed_at": "2026-12-28T18:02:39.050559Z"
         }
       ],
       "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.17499828338623047,
+      "execution_time": 0.07949709892272949,
       "adapter_response": {
         "_message": "OK"
       },
@@ -741,17 +741,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:33.868843Z",
-          "completed_at": "2026-12-28T06:02:33.887344Z"
+          "started_at": "2026-12-28T18:02:39.071058Z",
+          "completed_at": "2026-12-28T18:02:39.108057Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:33.890343Z",
-          "completed_at": "2026-12-28T06:02:34.103345Z"
+          "started_at": "2026-12-28T18:02:39.124060Z",
+          "completed_at": "2026-12-28T18:02:39.347061Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.25299835205078125,
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.28549957275390625,
       "adapter_response": {
         "_message": "OK"
       },
@@ -769,17 +769,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:33.935344Z",
-          "completed_at": "2026-12-28T06:02:34.000841Z"
+          "started_at": "2026-12-28T18:02:39.085558Z",
+          "completed_at": "2026-12-28T18:02:39.128061Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.003345Z",
-          "completed_at": "2026-12-28T06:02:34.251845Z"
+          "started_at": "2026-12-28T18:02:39.129060Z",
+          "completed_at": "2026-12-28T18:02:39.395558Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.3265089988708496,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.3295018672943115,
       "adapter_response": {
         "_message": "OK"
       },
@@ -797,17 +797,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.018846Z",
-          "completed_at": "2026-12-28T06:02:34.032360Z"
+          "started_at": "2026-12-28T18:02:39.119557Z",
+          "completed_at": "2026-12-28T18:02:39.139560Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.035345Z",
-          "completed_at": "2026-12-28T06:02:34.351343Z"
+          "started_at": "2026-12-28T18:02:39.141560Z",
+          "completed_at": "2026-12-28T18:02:39.428058Z"
         }
       ],
       "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.34850168228149414,
+      "execution_time": 0.3514981269836426,
       "adapter_response": {
         "_message": "OK"
       },
@@ -825,17 +825,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.266345Z",
-          "completed_at": "2026-12-28T06:02:34.283842Z"
+          "started_at": "2026-12-28T18:02:39.406058Z",
+          "completed_at": "2026-12-28T18:02:39.420559Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.285348Z",
-          "completed_at": "2026-12-28T06:02:34.358846Z"
+          "started_at": "2026-12-28T18:02:39.422062Z",
+          "completed_at": "2026-12-28T18:02:39.489559Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.10549616813659668,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.09000015258789062,
       "adapter_response": {
         "_message": "OK"
       },
@@ -853,17 +853,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.126343Z",
-          "completed_at": "2026-12-28T06:02:34.156843Z"
+          "started_at": "2026-12-28T18:02:39.357562Z",
+          "completed_at": "2026-12-28T18:02:39.382560Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.157843Z",
-          "completed_at": "2026-12-28T06:02:34.362347Z"
+          "started_at": "2026-12-28T18:02:39.383559Z",
+          "completed_at": "2026-12-28T18:02:39.513562Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.24750208854675293,
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.19050002098083496,
       "adapter_response": {
         "_message": "OK"
       },
@@ -881,17 +881,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.399843Z",
-          "completed_at": "2026-12-28T06:02:34.465842Z"
+          "started_at": "2026-12-28T18:02:39.500058Z",
+          "completed_at": "2026-12-28T18:02:39.546559Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.467842Z",
-          "completed_at": "2026-12-28T06:02:34.523344Z"
+          "started_at": "2026-12-28T18:02:39.548059Z",
+          "completed_at": "2026-12-28T18:02:39.617058Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.14999818801879883,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.12149953842163086,
       "adapter_response": {
         "_message": "OK"
       },
@@ -909,17 +909,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.427344Z",
-          "completed_at": "2026-12-28T06:02:34.466841Z"
+          "started_at": "2026-12-28T18:02:39.565062Z",
+          "completed_at": "2026-12-28T18:02:39.602057Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.471341Z",
-          "completed_at": "2026-12-28T06:02:34.527346Z"
+          "started_at": "2026-12-28T18:02:39.603058Z",
+          "completed_at": "2026-12-28T18:02:39.625558Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.15050172805786133,
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.08700037002563477,
       "adapter_response": {
         "_message": "OK"
       },
@@ -937,17 +937,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.384345Z",
-          "completed_at": "2026-12-28T06:02:34.460342Z"
+          "started_at": "2026-12-28T18:02:39.449560Z",
+          "completed_at": "2026-12-28T18:02:39.468057Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.462345Z",
-          "completed_at": "2026-12-28T06:02:34.638845Z"
+          "started_at": "2026-12-28T18:02:39.470057Z",
+          "completed_at": "2026-12-28T18:02:39.658557Z"
         }
       ],
       "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.26850390434265137,
+      "execution_time": 0.22600054740905762,
       "adapter_response": {
         "_message": "OK"
       },
@@ -965,17 +965,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.653341Z",
-          "completed_at": "2026-12-28T06:02:34.715844Z"
+          "started_at": "2026-12-28T18:02:39.699560Z",
+          "completed_at": "2026-12-28T18:02:39.732560Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.716842Z",
-          "completed_at": "2026-12-28T06:02:34.832342Z"
+          "started_at": "2026-12-28T18:02:39.735058Z",
+          "completed_at": "2026-12-28T18:02:39.811056Z"
         }
       ],
       "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.18450331687927246,
+      "execution_time": 0.13250064849853516,
       "adapter_response": {
         "_message": "OK"
       },
@@ -993,17 +993,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.843344Z",
-          "completed_at": "2026-12-28T06:02:34.867843Z"
+          "started_at": "2026-12-28T18:02:39.821058Z",
+          "completed_at": "2026-12-28T18:02:39.838057Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.870841Z",
-          "completed_at": "2026-12-28T06:02:34.901340Z"
+          "started_at": "2026-12-28T18:02:39.839559Z",
+          "completed_at": "2026-12-28T18:02:39.868557Z"
         }
       ],
       "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.0670015811920166,
+      "execution_time": 0.05300498008728027,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1017,21 +1017,49 @@
       "overload_results": null
     },
     {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:39.882564Z",
+          "completed_at": "2026-12-28T18:02:39.912558Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:39.914058Z",
+          "completed_at": "2026-12-28T18:02:39.939559Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.06799697875976562,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.not_null_crimes_record_id.d23baaa57d",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect record_id\nfrom \"opcrime_dbt\".\"main\".\"crimes\"\nwhere record_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
       "status": "warn",
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.548343Z",
-          "completed_at": "2026-12-28T06:02:34.566842Z"
+          "started_at": "2026-12-28T18:02:39.631559Z",
+          "completed_at": "2026-12-28T18:02:39.649059Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.569347Z",
-          "completed_at": "2026-12-28T06:02:34.914346Z"
+          "started_at": "2026-12-28T18:02:39.651059Z",
+          "completed_at": "2026-12-28T18:02:39.953058Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.38250088691711426,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.33099889755249023,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1045,21 +1073,73 @@
       "overload_results": null
     },
     {
+      "status": "no-op",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:39.960063Z",
+          "completed_at": "2026-12-28T18:02:39.960063Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:39.963062Z",
+          "completed_at": "2026-12-28T18:02:39.963062Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.008503437042236328,
+      "adapter_response": {},
+      "message": "NO-OP",
+      "failures": 0,
+      "unique_id": "exposure.opcrime.oak_park_crime_dashboard",
+      "compiled": null,
+      "compiled_code": null,
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "no-op",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:39.974557Z",
+          "completed_at": "2026-12-28T18:02:39.974557Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:39.976561Z",
+          "completed_at": "2026-12-28T18:02:39.976561Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.009002208709716797,
+      "adapter_response": {},
+      "message": "NO-OP",
+      "failures": 0,
+      "unique_id": "exposure.opcrime.oak_park_crime_map",
+      "compiled": null,
+      "compiled_code": null,
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
       "status": "warn",
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.557845Z",
-          "completed_at": "2026-12-28T06:02:34.568346Z"
+          "started_at": "2026-12-28T18:02:39.664560Z",
+          "completed_at": "2026-12-28T18:02:39.674559Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.579345Z",
-          "completed_at": "2026-12-28T06:02:34.918843Z"
+          "started_at": "2026-12-28T18:02:39.676059Z",
+          "completed_at": "2026-12-28T18:02:39.971558Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.3849978446960449,
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.31949830055236816,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1077,69 +1157,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.951343Z",
-          "completed_at": "2026-12-28T06:02:34.951343Z"
+          "started_at": "2026-12-28T18:02:39.979559Z",
+          "completed_at": "2026-12-28T18:02:39.979559Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.956345Z",
-          "completed_at": "2026-12-28T06:02:34.956345Z"
+          "started_at": "2026-12-28T18:02:39.983057Z",
+          "completed_at": "2026-12-28T18:02:39.983057Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.012501239776611328,
-      "adapter_response": {},
-      "message": "NO-OP",
-      "failures": 0,
-      "unique_id": "exposure.opcrime.oak_park_crime_dashboard",
-      "compiled": null,
-      "compiled_code": null,
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "no-op",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:34.958345Z",
-          "completed_at": "2026-12-28T06:02:34.958345Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:34.961347Z",
-          "completed_at": "2026-12-28T06:02:34.961347Z"
-        }
-      ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.0110015869140625,
-      "adapter_response": {},
-      "message": "NO-OP",
-      "failures": 0,
-      "unique_id": "exposure.opcrime.oak_park_crime_map",
-      "compiled": null,
-      "compiled_code": null,
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "no-op",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:34.973847Z",
-          "completed_at": "2026-12-28T06:02:34.973847Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:34.977845Z",
-          "completed_at": "2026-12-28T06:02:34.978347Z"
-        }
-      ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.012495994567871094,
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.009998798370361328,
       "adapter_response": {},
       "message": "NO-OP",
       "failures": 0,
@@ -1155,45 +1183,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:34.932841Z",
-          "completed_at": "2026-12-28T06:02:34.949343Z"
+          "started_at": "2026-12-28T18:02:39.995061Z",
+          "completed_at": "2026-12-28T18:02:40.042059Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:34.952347Z",
-          "completed_at": "2026-12-28T06:02:34.999842Z"
+          "started_at": "2026-12-28T18:02:40.044061Z",
+          "completed_at": "2026-12-28T18:02:40.076059Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.08499979972839355,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.not_null_crimes_record_id.d23baaa57d",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\n\n\nselect record_id\nfrom \"opcrime_dbt\".\"main\".\"crimes\"\nwhere record_id is null\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:34.984843Z",
-          "completed_at": "2026-12-28T06:02:35.001842Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:35.004344Z",
-          "completed_at": "2026-12-28T06:02:35.084344Z"
-        }
-      ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.11850094795227051,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.0885007381439209,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1211,45 +1211,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:35.013344Z",
-          "completed_at": "2026-12-28T06:02:35.072351Z"
+          "started_at": "2026-12-28T18:02:40.032058Z",
+          "completed_at": "2026-12-28T18:02:40.051557Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:35.075343Z",
-          "completed_at": "2026-12-28T06:02:35.131347Z"
-        }
-      ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.13500070571899414,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.relationships_crime_details_record_id__record_id__ref_crimes_.125285382f",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\nwith child as (\n    select record_id as from_field\n    from \"opcrime_dbt\".\"main\".\"crime_details\"\n    where record_id is not null\n),\n\nparent as (\n    select record_id as to_field\n    from \"opcrime_dbt\".\"main\".\"crimes\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:35.061343Z",
-          "completed_at": "2026-12-28T06:02:35.080345Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:35.085843Z",
-          "completed_at": "2026-12-28T06:02:35.140843Z"
+          "started_at": "2026-12-28T18:02:40.054058Z",
+          "completed_at": "2026-12-28T18:02:40.086061Z"
         }
       ],
       "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.09399914741516113,
+      "execution_time": 0.0989985466003418,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1263,21 +1235,49 @@
       "overload_results": null
     },
     {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:40.005557Z",
+          "completed_at": "2026-12-28T18:02:40.043059Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:40.047557Z",
+          "completed_at": "2026-12-28T18:02:40.089059Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.10400533676147461,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.relationships_crime_details_record_id__record_id__ref_crimes_.125285382f",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select record_id as from_field\n    from \"opcrime_dbt\".\"main\".\"crime_details\"\n    where record_id is not null\n),\n\nparent as (\n    select record_id as to_field\n    from \"opcrime_dbt\".\"main\".\"crimes\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
       "status": "success",
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:35.115845Z",
-          "completed_at": "2026-12-28T06:02:35.122351Z"
+          "started_at": "2026-12-28T18:02:40.095562Z",
+          "completed_at": "2026-12-28T18:02:40.104559Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:35.123343Z",
-          "completed_at": "2026-12-28T06:02:35.249346Z"
+          "started_at": "2026-12-28T18:02:40.107558Z",
+          "completed_at": "2026-12-28T18:02:40.198558Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.13949942588806152,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.11300015449523926,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1295,17 +1295,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:35.264842Z",
-          "completed_at": "2026-12-28T06:02:35.283844Z"
+          "started_at": "2026-12-28T18:02:40.210556Z",
+          "completed_at": "2026-12-28T18:02:40.229062Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:35.284844Z",
-          "completed_at": "2026-12-28T06:02:35.328844Z"
+          "started_at": "2026-12-28T18:02:40.235058Z",
+          "completed_at": "2026-12-28T18:02:40.284059Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.07249927520751953,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.08099794387817383,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1323,17 +1323,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:35.342842Z",
-          "completed_at": "2026-12-28T06:02:35.370343Z"
+          "started_at": "2026-12-28T18:02:40.297065Z",
+          "completed_at": "2026-12-28T18:02:40.318060Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:35.371842Z",
-          "completed_at": "2026-12-28T06:02:35.516343Z"
+          "started_at": "2026-12-28T18:02:40.321057Z",
+          "completed_at": "2026-12-28T18:02:40.464558Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.18399667739868164,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.1809992790222168,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1351,17 +1351,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:35.185344Z",
-          "completed_at": "2026-12-28T06:02:35.199349Z"
+          "started_at": "2026-12-28T18:02:40.121059Z",
+          "completed_at": "2026-12-28T18:02:40.127558Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:35.203346Z",
-          "completed_at": "2026-12-28T06:02:35.605344Z"
+          "started_at": "2026-12-28T18:02:40.135060Z",
+          "completed_at": "2026-12-28T18:02:40.527058Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.43900060653686523,
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.41549229621887207,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1379,17 +1379,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:35.161345Z",
-          "completed_at": "2026-12-28T06:02:35.175344Z"
+          "started_at": "2026-12-28T18:02:40.117060Z",
+          "completed_at": "2026-12-28T18:02:40.126058Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:35.178343Z",
-          "completed_at": "2026-12-28T06:02:35.624345Z"
+          "started_at": "2026-12-28T18:02:40.128558Z",
+          "completed_at": "2026-12-28T18:02:40.586558Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.47299957275390625,
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.47699880599975586,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1407,45 +1407,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:35.641348Z",
-          "completed_at": "2026-12-28T06:02:35.654343Z"
+          "started_at": "2026-12-28T18:02:40.553058Z",
+          "completed_at": "2026-12-28T18:02:40.574561Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:35.660846Z",
-          "completed_at": "2026-12-28T06:02:35.704847Z"
+          "started_at": "2026-12-28T18:02:40.575558Z",
+          "completed_at": "2026-12-28T18:02:40.622058Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.08750009536743164,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.not_null_dim_zone_zone_id.3a05163d64",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\n\n\nselect zone_id\nfrom \"opcrime_dbt\".\"main\".\"dim_zone\"\nwhere zone_id is null\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:35.629343Z",
-          "completed_at": "2026-12-28T06:02:35.652843Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:35.655845Z",
-          "completed_at": "2026-12-28T06:02:35.707343Z"
-        }
-      ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.09249424934387207,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.08899712562561035,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1463,17 +1435,45 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:35.670344Z",
-          "completed_at": "2026-12-28T06:02:35.684346Z"
+          "started_at": "2026-12-28T18:02:40.563559Z",
+          "completed_at": "2026-12-28T18:02:40.578060Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:35.687845Z",
-          "completed_at": "2026-12-28T06:02:35.722846Z"
+          "started_at": "2026-12-28T18:02:40.580559Z",
+          "completed_at": "2026-12-28T18:02:40.625059Z"
         }
       ],
       "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.06099843978881836,
+      "execution_time": 0.08600139617919922,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.not_null_dim_zone_zone_id.3a05163d64",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\n\n\nselect zone_id\nfrom \"opcrime_dbt\".\"main\".\"dim_zone\"\nwhere zone_id is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:40.609058Z",
+          "completed_at": "2026-12-28T18:02:40.626064Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:40.627561Z",
+          "completed_at": "2026-12-28T18:02:40.648063Z"
+        }
+      ],
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.044999122619628906,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1491,17 +1491,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:32.365342Z",
-          "completed_at": "2026-12-28T06:02:32.403351Z"
+          "started_at": "2026-12-28T18:02:37.816062Z",
+          "completed_at": "2026-12-28T18:02:37.854559Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:32.405843Z",
-          "completed_at": "2026-12-28T06:02:37.378342Z"
+          "started_at": "2026-12-28T18:02:37.858067Z",
+          "completed_at": "2026-12-28T18:02:42.150058Z"
         }
       ],
-      "thread_id": "Thread-2 (worker)",
-      "execution_time": 5.061002016067505,
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 4.364500522613525,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1519,17 +1519,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:37.400844Z",
-          "completed_at": "2026-12-28T06:02:37.405342Z"
+          "started_at": "2026-12-28T18:02:42.169557Z",
+          "completed_at": "2026-12-28T18:02:42.174057Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:37.405845Z",
-          "completed_at": "2026-12-28T06:02:41.866344Z"
+          "started_at": "2026-12-28T18:02:42.174556Z",
+          "completed_at": "2026-12-28T18:02:46.263557Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 4.469502925872803,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 4.09699821472168,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1547,45 +1547,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:41.896344Z",
-          "completed_at": "2026-12-28T06:02:41.970849Z"
+          "started_at": "2026-12-28T18:02:46.318060Z",
+          "completed_at": "2026-12-28T18:02:46.358059Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:41.971843Z",
-          "completed_at": "2026-12-28T06:02:42.018344Z"
+          "started_at": "2026-12-28T18:02:46.363558Z",
+          "completed_at": "2026-12-28T18:02:46.405059Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.14499783515930176,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": null,
-      "failures": 0,
-      "unique_id": "test.opcrime.accepted_values_geocode_coverage_naive_key_status__matched__unmatched__cached_unresolvable.865041698b",
-      "compiled": true,
-      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        naive_key_status as value_field,\n        count(*) as n_records\n\n    from \"opcrime_dbt\".\"main\".\"geocode_coverage\"\n    group by naive_key_status\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'matched','unmatched','cached_unresolvable'\n)\n\n\n",
-      "relation_name": null,
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "pass",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:41.929344Z",
-          "completed_at": "2026-12-28T06:02:41.974343Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:41.976845Z",
-          "completed_at": "2026-12-28T06:02:42.022343Z"
-        }
-      ],
-      "thread_id": "Thread-2 (worker)",
-      "execution_time": 0.14499735832214355,
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.14149880409240723,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1603,25 +1575,25 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:41.938842Z",
-          "completed_at": "2026-12-28T06:02:41.975345Z"
+          "started_at": "2026-12-28T18:02:46.287059Z",
+          "completed_at": "2026-12-28T18:02:46.357058Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:41.981344Z",
-          "completed_at": "2026-12-28T06:02:42.032343Z"
+          "started_at": "2026-12-28T18:02:46.359058Z",
+          "completed_at": "2026-12-28T18:02:46.409060Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.15550446510314941,
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.1444993019104004,
       "adapter_response": {
         "_message": "OK"
       },
       "message": null,
       "failures": 0,
-      "unique_id": "test.opcrime.relationships_geocode_coverage_record_id__record_id__ref_stg_crimes_.c0d3f41636",
+      "unique_id": "test.opcrime.accepted_values_geocode_coverage_naive_key_status__matched__unmatched__cached_unresolvable.865041698b",
       "compiled": true,
-      "compiled_code": "\n    \n    \n\nwith child as (\n    select record_id as from_field\n    from \"opcrime_dbt\".\"main\".\"geocode_coverage\"\n    where record_id is not null\n),\n\nparent as (\n    select record_id as to_field\n    from \"opcrime_dbt\".\"main\".\"stg_crimes\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "compiled_code": "\n    \n    \n\nwith all_values as (\n\n    select\n        naive_key_status as value_field,\n        count(*) as n_records\n\n    from \"opcrime_dbt\".\"main\".\"geocode_coverage\"\n    group by naive_key_status\n\n)\n\nselect *\nfrom all_values\nwhere value_field not in (\n    'matched','unmatched','cached_unresolvable'\n)\n\n\n",
       "relation_name": null,
       "batch_results": null,
       "overload_results": null
@@ -1631,17 +1603,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:41.960843Z",
-          "completed_at": "2026-12-28T06:02:41.976347Z"
+          "started_at": "2026-12-28T18:02:46.344559Z",
+          "completed_at": "2026-12-28T18:02:46.367059Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:41.984845Z",
-          "completed_at": "2026-12-28T06:02:42.036345Z"
+          "started_at": "2026-12-28T18:02:46.373060Z",
+          "completed_at": "2026-12-28T18:02:46.415558Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.15400028228759766,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.14699840545654297,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1655,21 +1627,49 @@
       "overload_results": null
     },
     {
+      "status": "pass",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:46.327560Z",
+          "completed_at": "2026-12-28T18:02:46.362060Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:46.368061Z",
+          "completed_at": "2026-12-28T18:02:46.418058Z"
+        }
+      ],
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.15000033378601074,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": null,
+      "failures": 0,
+      "unique_id": "test.opcrime.relationships_geocode_coverage_record_id__record_id__ref_stg_crimes_.c0d3f41636",
+      "compiled": true,
+      "compiled_code": "\n    \n    \n\nwith child as (\n    select record_id as from_field\n    from \"opcrime_dbt\".\"main\".\"geocode_coverage\"\n    where record_id is not null\n),\n\nparent as (\n    select record_id as to_field\n    from \"opcrime_dbt\".\"main\".\"stg_crimes\"\n)\n\nselect\n    from_field\n\nfrom child\nleft join parent\n    on child.from_field = parent.to_field\n\nwhere parent.to_field is null\n\n\n",
+      "relation_name": null,
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
       "status": "success",
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:42.052347Z",
-          "completed_at": "2026-12-28T06:02:42.056840Z"
+          "started_at": "2026-12-28T18:02:46.437558Z",
+          "completed_at": "2026-12-28T18:02:46.443057Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:42.057843Z",
-          "completed_at": "2026-12-28T06:02:42.730342Z"
+          "started_at": "2026-12-28T18:02:46.444060Z",
+          "completed_at": "2026-12-28T18:02:47.092059Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.6815011501312256,
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.6574997901916504,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1687,17 +1687,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:42.749845Z",
-          "completed_at": "2026-12-28T06:02:42.793846Z"
+          "started_at": "2026-12-28T18:02:47.114059Z",
+          "completed_at": "2026-12-28T18:02:47.163559Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:42.796343Z",
-          "completed_at": "2026-12-28T06:02:42.839843Z"
+          "started_at": "2026-12-28T18:02:47.165558Z",
+          "completed_at": "2026-12-28T18:02:47.222058Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.11049866676330566,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.13250231742858887,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1715,17 +1715,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:42.763343Z",
-          "completed_at": "2026-12-28T06:02:42.794847Z"
+          "started_at": "2026-12-28T18:02:47.127058Z",
+          "completed_at": "2026-12-28T18:02:47.164566Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:42.799841Z",
-          "completed_at": "2026-12-28T06:02:42.847846Z"
+          "started_at": "2026-12-28T18:02:47.170559Z",
+          "completed_at": "2026-12-28T18:02:47.225058Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.11799955368041992,
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.13249850273132324,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1743,17 +1743,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:42.772341Z",
-          "completed_at": "2026-12-28T06:02:42.795844Z"
+          "started_at": "2026-12-28T18:02:47.137058Z",
+          "completed_at": "2026-12-28T18:02:47.169558Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:42.802341Z",
-          "completed_at": "2026-12-28T06:02:42.851844Z"
+          "started_at": "2026-12-28T18:02:47.179056Z",
+          "completed_at": "2026-12-28T18:02:47.228559Z"
         }
       ],
-      "thread_id": "Thread-2 (worker)",
-      "execution_time": 0.11899900436401367,
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.13299989700317383,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1771,17 +1771,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:42.782345Z",
-          "completed_at": "2026-12-28T06:02:42.798841Z"
+          "started_at": "2026-12-28T18:02:47.149058Z",
+          "completed_at": "2026-12-28T18:02:47.168558Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:42.805343Z",
-          "completed_at": "2026-12-28T06:02:42.858843Z"
+          "started_at": "2026-12-28T18:02:47.175057Z",
+          "completed_at": "2026-12-28T18:02:47.237060Z"
         }
       ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.12099981307983398,
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.14000296592712402,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1799,17 +1799,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:42.878843Z",
-          "completed_at": "2026-12-28T06:02:42.918343Z"
+          "started_at": "2026-12-28T18:02:47.265563Z",
+          "completed_at": "2026-12-28T18:02:47.309561Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:42.919844Z",
-          "completed_at": "2026-12-28T06:02:42.952340Z"
+          "started_at": "2026-12-28T18:02:47.310557Z",
+          "completed_at": "2026-12-28T18:02:47.344060Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.0899956226348877,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.09099936485290527,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1827,17 +1827,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:42.894344Z",
-          "completed_at": "2026-12-28T06:02:42.922340Z"
+          "started_at": "2026-12-28T18:02:47.278560Z",
+          "completed_at": "2026-12-28T18:02:47.313059Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:42.924341Z",
-          "completed_at": "2026-12-28T06:02:42.957343Z"
+          "started_at": "2026-12-28T18:02:47.314559Z",
+          "completed_at": "2026-12-28T18:02:47.348560Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.08699917793273926,
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.09599900245666504,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1855,17 +1855,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:42.905347Z",
-          "completed_at": "2026-12-28T06:02:42.923340Z"
+          "started_at": "2026-12-28T18:02:47.290563Z",
+          "completed_at": "2026-12-28T18:02:47.313557Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:42.926842Z",
-          "completed_at": "2026-12-28T06:02:42.961844Z"
+          "started_at": "2026-12-28T18:02:47.319057Z",
+          "completed_at": "2026-12-28T18:02:47.354563Z"
         }
       ],
-      "thread_id": "Thread-2 (worker)",
-      "execution_time": 0.09200096130371094,
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.09850263595581055,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1883,17 +1883,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:42.996348Z",
-          "completed_at": "2026-12-28T06:02:43.021346Z"
+          "started_at": "2026-12-28T18:02:47.388559Z",
+          "completed_at": "2026-12-28T18:02:47.410561Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:43.030845Z",
-          "completed_at": "2026-12-28T06:02:43.338845Z"
+          "started_at": "2026-12-28T18:02:47.420059Z",
+          "completed_at": "2026-12-28T18:02:47.697559Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.36099886894226074,
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.32650184631347656,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1911,17 +1911,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:43.002844Z",
-          "completed_at": "2026-12-28T06:02:43.028845Z"
+          "started_at": "2026-12-28T18:02:47.394057Z",
+          "completed_at": "2026-12-28T18:02:47.418058Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:43.038347Z",
-          "completed_at": "2026-12-28T06:02:43.365346Z"
+          "started_at": "2026-12-28T18:02:47.427560Z",
+          "completed_at": "2026-12-28T18:02:47.749558Z"
         }
       ],
-      "thread_id": "Thread-2 (worker)",
-      "execution_time": 0.38300204277038574,
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.3820016384124756,
       "adapter_response": {
         "_message": "OK"
       },
@@ -1935,77 +1935,21 @@
       "overload_results": null
     },
     {
-      "status": "success",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:42.988347Z",
-          "completed_at": "2026-12-28T06:02:43.010842Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:43.011842Z",
-          "completed_at": "2026-12-28T06:02:43.402843Z"
-        }
-      ],
-      "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.4355006217956543,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": "OK",
-      "failures": null,
-      "unique_id": "model.opcrime.agg_incidents_by_zone_month",
-      "compiled": true,
-      "compiled_code": "select\n    zone_id,\n    zone_name,\n    zone_status,\n    strftime(date, '%Y-%m')                     as year_month,\n    year(date)                                  as year,\n    month(date)                                 as month,\n    count(*)                                    as incident_count,\n    count(*) filter (where not is_duplicate_republication) as deduplicated_count,\n    count(distinct complaint_num)               as distinct_complaints,\n    count(*) filter (where primary_crime_against = 'Person')   as crimes_against_person,\n    count(*) filter (where primary_crime_against = 'Property') as crimes_against_property,\n    count(*) filter (where primary_crime_against = 'Society')  as crimes_against_society\n\nfrom \"opcrime_dbt\".\"main\".\"fct_incidents\"\nwhere date > '1901-01-01'\ngroup by zone_id, zone_name, zone_status, year_month, year, month",
-      "relation_name": "\"opcrime_dbt\".\"main\".\"agg_incidents_by_zone_month\"",
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
-      "status": "success",
-      "timing": [
-        {
-          "name": "compile",
-          "started_at": "2026-12-28T06:02:42.991847Z",
-          "completed_at": "2026-12-28T06:02:43.019844Z"
-        },
-        {
-          "name": "execute",
-          "started_at": "2026-12-28T06:02:43.022344Z",
-          "completed_at": "2026-12-28T06:02:43.431344Z"
-        }
-      ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.4524984359741211,
-      "adapter_response": {
-        "_message": "OK"
-      },
-      "message": "OK",
-      "failures": null,
-      "unique_id": "model.opcrime.agg_offense_trends",
-      "compiled": true,
-      "compiled_code": "select\n    offense,\n    primary_crime_against,\n    strftime(date, '%Y-%m')       as year_month,\n    year(date)                    as year,\n    count(*)                      as incident_count,\n    count(distinct zone_id)       as zones_touched,\n    count(*) filter (where zone_status = 'outside_village') as outside_village_count\n\nfrom \"opcrime_dbt\".\"main\".\"fct_incidents\"\nwhere date > '1901-01-01'\n  and offense is not null\ngroup by offense, primary_crime_against, year_month, year",
-      "relation_name": "\"opcrime_dbt\".\"main\".\"agg_offense_trends\"",
-      "batch_results": null,
-      "overload_results": null
-    },
-    {
       "status": "pass",
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:43.368345Z",
-          "completed_at": "2026-12-28T06:02:43.387345Z"
+          "started_at": "2026-12-28T18:02:47.733058Z",
+          "completed_at": "2026-12-28T18:02:47.754558Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:43.390345Z",
-          "completed_at": "2026-12-28T06:02:43.436846Z"
+          "started_at": "2026-12-28T18:02:47.759058Z",
+          "completed_at": "2026-12-28T18:02:47.818557Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.09149885177612305,
+      "thread_id": "Thread-4 (worker)",
+      "execution_time": 0.11050581932067871,
       "adapter_response": {
         "_message": "OK"
       },
@@ -2019,21 +1963,77 @@
       "overload_results": null
     },
     {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:47.386059Z",
+          "completed_at": "2026-12-28T18:02:47.403062Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:47.411059Z",
+          "completed_at": "2026-12-28T18:02:47.846061Z"
+        }
+      ],
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.47749900817871094,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.opcrime.agg_offense_trends",
+      "compiled": true,
+      "compiled_code": "select\n    offense,\n    primary_crime_against,\n    strftime(date, '%Y-%m')       as year_month,\n    year(date)                    as year,\n    count(*)                      as incident_count,\n    count(distinct zone_id)       as zones_touched,\n    count(*) filter (where zone_status = 'outside_village') as outside_village_count\n\nfrom \"opcrime_dbt\".\"main\".\"fct_incidents\"\nwhere date > '1901-01-01'\n  and offense is not null\ngroup by offense, primary_crime_against, year_month, year",
+      "relation_name": "\"opcrime_dbt\".\"main\".\"agg_offense_trends\"",
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
+      "status": "success",
+      "timing": [
+        {
+          "name": "compile",
+          "started_at": "2026-12-28T18:02:47.380061Z",
+          "completed_at": "2026-12-28T18:02:47.401558Z"
+        },
+        {
+          "name": "execute",
+          "started_at": "2026-12-28T18:02:47.404063Z",
+          "completed_at": "2026-12-28T18:02:47.853060Z"
+        }
+      ],
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.48549675941467285,
+      "adapter_response": {
+        "_message": "OK"
+      },
+      "message": "OK",
+      "failures": null,
+      "unique_id": "model.opcrime.agg_incidents_by_zone_month",
+      "compiled": true,
+      "compiled_code": "select\n    zone_id,\n    zone_name,\n    zone_status,\n    strftime(date, '%Y-%m')                     as year_month,\n    year(date)                                  as year,\n    month(date)                                 as month,\n    count(*)                                    as incident_count,\n    count(*) filter (where not is_duplicate_republication) as deduplicated_count,\n    count(distinct complaint_num)               as distinct_complaints,\n    count(*) filter (where primary_crime_against = 'Person')   as crimes_against_person,\n    count(*) filter (where primary_crime_against = 'Property') as crimes_against_property,\n    count(*) filter (where primary_crime_against = 'Society')  as crimes_against_society\n\nfrom \"opcrime_dbt\".\"main\".\"fct_incidents\"\nwhere date > '1901-01-01'\ngroup by zone_id, zone_name, zone_status, year_month, year, month",
+      "relation_name": "\"opcrime_dbt\".\"main\".\"agg_incidents_by_zone_month\"",
+      "batch_results": null,
+      "overload_results": null
+    },
+    {
       "status": "pass",
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:43.403343Z",
-          "completed_at": "2026-12-28T06:02:43.418844Z"
+          "started_at": "2026-12-28T18:02:47.787558Z",
+          "completed_at": "2026-12-28T18:02:47.808564Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:43.421345Z",
-          "completed_at": "2026-12-28T06:02:43.470343Z"
+          "started_at": "2026-12-28T18:02:47.811556Z",
+          "completed_at": "2026-12-28T18:02:47.877558Z"
         }
       ],
-      "thread_id": "Thread-2 (worker)",
-      "execution_time": 0.09649848937988281,
+      "thread_id": "Thread-1 (worker)",
+      "execution_time": 0.10700035095214844,
       "adapter_response": {
         "_message": "OK"
       },
@@ -2051,17 +2051,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:43.444842Z",
-          "completed_at": "2026-12-28T06:02:43.457854Z"
+          "started_at": "2026-12-28T18:02:47.862559Z",
+          "completed_at": "2026-12-28T18:02:47.881560Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:43.460842Z",
-          "completed_at": "2026-12-28T06:02:43.513844Z"
+          "started_at": "2026-12-28T18:02:47.885557Z",
+          "completed_at": "2026-12-28T18:02:47.945558Z"
         }
       ],
       "thread_id": "Thread-4 (worker)",
-      "execution_time": 0.08199644088745117,
+      "execution_time": 0.09849858283996582,
       "adapter_response": {
         "_message": "OK"
       },
@@ -2079,17 +2079,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:43.470844Z",
-          "completed_at": "2026-12-28T06:02:43.482844Z"
+          "started_at": "2026-12-28T18:02:47.895058Z",
+          "completed_at": "2026-12-28T18:02:47.921558Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:43.494842Z",
-          "completed_at": "2026-12-28T06:02:43.526843Z"
+          "started_at": "2026-12-28T18:02:47.923557Z",
+          "completed_at": "2026-12-28T18:02:47.958556Z"
         }
       ],
-      "thread_id": "Thread-3 (worker)",
-      "execution_time": 0.06500363349914551,
+      "thread_id": "Thread-2 (worker)",
+      "execution_time": 0.08000802993774414,
       "adapter_response": {
         "_message": "OK"
       },
@@ -2107,17 +2107,17 @@
       "timing": [
         {
           "name": "compile",
-          "started_at": "2026-12-28T06:02:43.483347Z",
-          "completed_at": "2026-12-28T06:02:43.499344Z"
+          "started_at": "2026-12-28T18:02:47.910059Z",
+          "completed_at": "2026-12-28T18:02:47.926557Z"
         },
         {
           "name": "execute",
-          "started_at": "2026-12-28T06:02:43.501844Z",
-          "completed_at": "2026-12-28T06:02:43.534342Z"
+          "started_at": "2026-12-28T18:02:47.928558Z",
+          "completed_at": "2026-12-28T18:02:47.963560Z"
         }
       ],
-      "thread_id": "Thread-1 (worker)",
-      "execution_time": 0.06799936294555664,
+      "thread_id": "Thread-3 (worker)",
+      "execution_time": 0.07499957084655762,
       "adapter_response": {
         "_message": "OK"
       },
@@ -2131,7 +2131,7 @@
       "overload_results": null
     }
   ],
-  "elapsed_time": 17.953502655029297,
+  "elapsed_time": 16.569500207901,
   "args": {
     "note": "removed before publish; contained local filesystem paths"
   }
